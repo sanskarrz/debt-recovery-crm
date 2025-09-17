@@ -1,0 +1,35 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🔍 Running pre-commit checks..."
+
+# Check for TypeScript errors in backend
+echo "🔧 Checking backend TypeScript..."
+cd backend && npm run type-check
+cd ..
+
+# Check for TypeScript errors in frontend
+echo "🎨 Checking frontend TypeScript..."
+cd frontend && npm run type-check
+cd ..
+
+# Check for TypeScript errors in dialer
+echo "📞 Checking dialer TypeScript..."
+cd dialer && npm run type-check
+cd ..
+
+# Run linting
+echo "🧹 Running ESLint..."
+cd backend && npm run lint
+cd ../frontend && npm run lint
+cd ../dialer && npm run lint
+cd ..
+
+# Check for secrets or sensitive data
+echo "🔒 Checking for secrets..."
+if grep -r -i "password\|secret\|key" --include="*.ts" --include="*.js" --include="*.json" --exclude-dir=node_modules .; then
+    echo "⚠️  Potential secrets found in code. Please review."
+    echo "If these are intentional, add them to .gitignore or use environment variables."
+fi
+
+echo "✅ Pre-commit checks passed!"

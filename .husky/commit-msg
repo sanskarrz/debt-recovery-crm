@@ -1,0 +1,28 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+# Check commit message format
+commit_regex='^(feat|fix|docs|style|refactor|test|chore)(\(.+\))?: .{1,50}'
+
+if ! grep -qE "$commit_regex" "$1"; then
+    echo "❌ Invalid commit message format!"
+    echo ""
+    echo "Format: <type>(<scope>): <description>"
+    echo ""
+    echo "Types:"
+    echo "  feat:     New feature"
+    echo "  fix:      Bug fix"
+    echo "  docs:     Documentation"
+    echo "  style:    Formatting"
+    echo "  refactor: Code restructuring"
+    echo "  test:     Tests"
+    echo "  chore:    Maintenance"
+    echo ""
+    echo "Examples:"
+    echo "  feat(auth): add JWT authentication"
+    echo "  fix(dialer): resolve connection timeout"
+    echo "  docs: update deployment guide"
+    exit 1
+fi
+
+echo "✅ Commit message format is valid"
